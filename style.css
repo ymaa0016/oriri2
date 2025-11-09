@@ -1,0 +1,203 @@
+/* style.css - 石の掲示板（webモック準拠） */
+
+/* --- ベース --- */
+:root{
+  --bg: #fbf7f2;        /* うっすら紙っぽい色 */
+  --text: #342a23;      /* 焦げ茶（本文） */
+  --muted: #7a6b60;     /* 補助色 */
+  --accent: #d7c6b6;    /* 石っぽい淡色 */
+  --card: #fffaf6;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "YuGothic", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.55;
+  padding-bottom:40px;
+}
+
+/* --- コンテナ --- */
+.wrapper{
+  max-width:720px;
+  margin: 24px auto;
+  padding: 18px;
+}
+
+/* --- ヘッダー（キャッチ＋タイトル） --- */
+.header-top{
+  text-align:center;
+  margin-bottom: 8px;
+  font-size:0.95rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+
+/* キャッチ（蹴っても、持ち運んでも◯） */
+.catch{
+  font-size:1.05rem;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:8px;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Noto Serif JP", serif;
+}
+
+/* メインタイトル */
+.title{
+  font-size:2.2rem;
+  margin: 6px 0 18px;
+  line-height:1;
+  font-weight:800;
+  letter-spacing: .01em;
+  color:var(--text);
+  /* 手書きっぽさを演出（フォントが無ければ太字で代替） */
+  font-family: "Noto Serif JP", "Hiragino Kaku Gothic ProN", serif;
+}
+
+/* --- 注意事項ブロック（石の一部として見せる） --- */
+.notice-wrap{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  justify-content:center;
+  margin: 8px 0 20px;
+}
+
+/* 石風の小さなボックス群（注意文を内包） */
+.notice-stone{
+  background: linear-gradient(180deg,#efe6db,#e9ddd1);
+  padding:8px 12px;
+  border-radius: 18px;
+  border: 2px solid rgba(52,42,35,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+  font-size:0.82rem;
+  color:var(--text);
+  max-width:320px;
+}
+
+/* --- 地図スペース --- */
+.map-area{
+  background: linear-gradient(180deg,#fcf9f5,#f3efe9);
+  border: 1px dashed rgba(52,42,35,0.07);
+  height:180px;
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  margin: 18px 0;
+}
+
+/* --- 石の記録（投稿群） --- */
+/* 石っぽいランダム感を出すグリッド */
+.stone-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill,minmax(120px,1fr));
+  gap:12px;
+  align-items:start;
+  margin: 8px 0 24px;
+}
+
+/* 各投稿を“石”に見せる */
+.stone{
+  background: var(--card);
+  padding: 12px;
+  border-radius: 42% 58% 52% 48% / 46% 44% 56% 54%; /* 不規則な丸み */
+  box-shadow: 0 6px 12px rgba(30,20,10,0.06);
+  border: 1px solid rgba(52,42,35,0.06);
+  min-height:70px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  font-size:0.95rem;
+  color:var(--text);
+}
+
+/* 名前を小さめに */
+.stone .name{
+  font-weight:700;
+  font-size:0.92rem;
+  margin-bottom:6px;
+}
+
+/* 石の中の画像 */
+.stone img{
+  display:block;
+  max-width:100%;
+  border-radius:8px;
+  margin-top:8px;
+}
+
+/* --- 投稿フォーム --- */
+.form-card{
+  background: linear-gradient(180deg,#fff,#fcfbf8);
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(52,42,35,0.05);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.form-row{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:6px;
+}
+
+input[type="text"], textarea{
+  border:1px solid rgba(0,0,0,0.09);
+  padding:10px;
+  border-radius:8px;
+  background:transparent;
+  font-size:0.98rem;
+  color:var(--text);
+}
+
+textarea{min-height:84px; resize:vertical;}
+
+input[type="file"]{
+  border:none;
+  padding:6px 0;
+}
+
+/* 投稿ボタンを“石を置く”風に */
+.button-stone{
+  display:inline-block;
+  background: linear-gradient(180deg,#d9c7b4,#cbb7a2);
+  border-radius: 18px;
+  padding:10px 16px;
+  border: 1px solid rgba(52,42,35,0.08);
+  cursor:pointer;
+  font-weight:700;
+  color:var(--text);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+/* --- フッター --- */
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:0.82rem;
+  margin-top:18px;
+}
+
+/* --- レスポンシブ --- */
+@media (max-width:520px){
+  .wrapper{padding:12px}
+  .title{font-size:1.6rem}
+  .map-area{height:140px}
+  .stone-grid{grid-template-columns: repeat(auto-fill,minmax(100px,1fr)); gap:10px}
+  .notice-stone{font-size:0.78rem; padding:6px 10px}
+}
+.title, .catch { font-family: 'Patrick Hand', sans-serif; }
+.stone { font-family: 'Patrick Hand', sans-serif; }
+
+body, .title, .catch, .stone {
+  font-family: 'Patrick Hand', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
